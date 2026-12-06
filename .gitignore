@@ -1,0 +1,46 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Data: patient posts from licensed third-party datasets, and LLM rewrites of them.
+# Sensitive mental-health text, and the LAYA training files are over GitHub's 100 MB limit.
+# Rebuild with the scripts (see docs/PROJECT.md). Only the seed-tuned cut-offs are kept,
+# because table2.py reads them.
+data/*
+!data/processed/
+data/processed/*
+!data/processed/silver_cutoffs.json
+
+# Results: per-item probabilities are kept. The Sonnet test run is not: it stores
+# rewritten CBT-Bench test posts, which would leak the benchmark.
+results/*.tmp
+results/**/*.tmp
+results/sonnet/
+
+# Model checkpoints (live on chip under $WORK/kg-laya-mh/ckpt)
+ckpt/
+*.safetensors
+
+# Report, slides and documents are kept out of this repo
+presentation/
+report/
+docs/
+*.pdf
+*.pptx
+*.ppt
+*.potx
+*.docx
+*.doc
+*.odt
+*.odp
+*.key
+*.tex
+*.bib
+
+# Local tooling
+.claude-flow/
+.claude/
+.vscode/
+.env
+*.log

@@ -1,0 +1,20 @@
+{"id": "4585", "labels": ["helpless", "unlovable", "worthless"], "probs": {"helpless": 0.9747, "unlovable": 0.9759, "worthless": 0.9732}, "truncated": false}
+{"id": "4588", "labels": ["helpless", "worthless"], "probs": {"helpless": 0.9745, "unlovable": 0.9463, "worthless": 0.9747}, "truncated": false}
+{"id": "4677", "labels": ["helpless", "unlovable", "worthless"], "probs": {"helpless": 0.976, "unlovable": 0.9774, "worthless": 0.977}, "truncated": false}
+{"id": "4647", "labels": ["helpless", "worthless"], "probs": {"helpless": 0.9742, "unlovable": 0.0358, "worthless": 0.9604}, "truncated": false}
+{"id": "11", "labels": ["unlovable"], "probs": {"helpless": 0.9762, "unlovable": 0.9748, "worthless": 0.9745}, "truncated": false}
+{"id": "4615", "labels": ["helpless", "unlovable"], "probs": {"helpless": 0.9742, "unlovable": 0.9705, "worthless": 0.9558}, "truncated": false}
+{"id": "10", "labels": ["helpless", "unlovable", "worthless"], "probs": {"helpless": 0.9765, "unlovable": 0.9765, "worthless": 0.9745}, "truncated": false}
+{"id": "4611", "labels": ["unlovable", "worthless"], "probs": {"helpless": 0.9739, "unlovable": 0.9737, "worthless": 0.9757}, "truncated": false}
+{"id": "18", "labels": ["helpless", "worthless"], "probs": {"helpless": 0.975, "unlovable": 0.9751, "worthless": 0.976}, "truncated": false}
+{"id": "4570", "labels": ["helpless", "unlovable"], "probs": {"helpless": 0.9745, "unlovable": 0.969, "worthless": 0.04}, "truncated": false}
+{"id": "4653", "labels": ["helpless", "worthless"], "probs": {"helpless": 0.9766, "unlovable": 0.964, "worthless": 0.9766}, "truncated": false}
+{"id": "4671", "labels": ["helpless", "unlovable"], "probs": {"helpless": 0.9745, "unlovable": 0.9745, "worthless": 0.9745}, "truncated": false}
+{"id": "4648", "labels": ["helpless", "unlovable"], "probs": {"helpless": 0.9759, "unlovable": 0.969, "worthless": 0.9514}, "truncated": false}
+{"id": "70", "labels": ["unlovable"], "probs": {"helpless": 0.9717, "unlovable": 0.9757, "worthless": 0.9709}, "truncated": false}
+{"id": "4670", "labels": ["helpless", "unlovable"], "probs": {"helpless": 0.9748, "unlovable": 0.9756, "worthless": 0.9716}, "truncated": false}
+{"id": "4608", "labels": ["helpless", "unlovable"], "probs": {"helpless": 0.9742, "unlovable": 0.9677, "worthless": 0.0456}, "truncated": false}
+{"id": "4624", "labels": ["helpless"], "probs": {"helpless": 0.975, "unlovable": 0.0312, "worthless": 0.9542}, "truncated": false}
+{"id": "37", "labels": ["helpless", "worthless"], "probs": {"helpless": 0.9762, "unlovable": 0.9756, "worthless": 0.9742}, "truncated": false}
+{"id": "4664", "labels": ["helpless"], "probs": {"helpless": 0.9763, "unlovable": 0.9116, "worthless": 0.9756}, "truncated": false}
+{"id": "4578", "labels": ["helpless"], "probs": {"helpless": 0.9754, "unlovable": 0.9679, "worthless": 0.9667}, "truncated": false}
