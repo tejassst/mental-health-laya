@@ -35,4 +35,5 @@ python -m laya.train_cli \
 
 for split in seed test; do
     python scripts/run_zeroshot.py --split $split --model "$CKPT" --modes $MODE --name finetuned
+    python scripts/run_zeroshot.py --split $split --model "$CKPT" --modes $MODE --name finetuned --parents
 done

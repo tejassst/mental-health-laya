@@ -29,6 +29,9 @@ parser.add_argument("--tasks", nargs="+", default=list(TASKS), choices=list(TASK
 parser.add_argument("--modes", nargs="+", default=list(MODES), choices=list(MODES))
 parser.add_argument("--model", default="convaiinnovations/laya", help="checkpoint dir or HF id")
 parser.add_argument("--name", default="zeroshot", help="results/<name>/<split>/")
+parser.add_argument("--parents", action="store_true",
+                    help="ask the primary-belief questions on the fine-belief items instead, for the "
+                         "hierarchy check (writes fine_parents_<mode>.jsonl)")
 args = parser.parse_args()
 
 from laya import Agent
@@ -40,16 +43,18 @@ agent = Agent(args.model)
 out_dir = ROOT / "results" / args.name / args.split
 out_dir.mkdir(parents=True, exist_ok=True)
 
-for task in args.tasks:
+# (items from, questions for, file name): the hierarchy check needs primary answers on fine items.
+jobs = [("fine", "primary", "fine_parents")] if args.parents else [(t, t, t) for t in args.tasks]
+for task, q_task, fname in jobs:
     items = load(task, args.split)
     for mode in args.modes:
-        path = out_dir / f"{task}_{mode}.jsonl"
+        path = out_dir / f"{fname}_{mode}.jsonl"
         if path.exists():
             print(f"skip {path.relative_to(ROOT)} (exists)")
             continue
         start, rows, truncated = time.time(), [], 0
         for it in items:
-            qs = build_questions(g, task, mode, it["text"], retriever)
+            qs = build_questions(g, q_task, mode, it["text"], retriever)
             res = agent.system_one(it["text"], qs)
             truncated += res["usage"]["truncated"]
             rows.append({"id": it["id"], "labels": it["labels"],
@@ -58,5 +63,5 @@ for task in args.tasks:
         tmp = path.with_suffix(".tmp")
         tmp.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
         tmp.rename(path)
-        print(f"{task:12s} {mode:9s} {len(items)} items  {time.time() - start:6.1f}s  "
+        print(f"{fname:12s} {mode:9s} {len(items)} items  {time.time() - start:6.1f}s  "
               f"truncated states: {truncated}", flush=True)

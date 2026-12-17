@@ -22,6 +22,21 @@ def bootstrap_ci(y_true, y_pred, metric=weighted_f1, n=2000, seed=0):
     return np.percentile(scores, [2.5, 97.5])
 
 
+def reliability(p, y, bins=10):
+    """Per equal-width P(yes) bin: (mean P(yes), share actually yes, count). Empty bins dropped."""
+    p, y = np.asarray(p, float).ravel(), np.asarray(y, float).ravel()
+    idx = np.minimum((p * bins).astype(int), bins - 1)
+    return [(p[idx == b].mean(), y[idx == b].mean(), int((idx == b).sum()))
+            for b in range(bins) if (idx == b).any()]
+
+
+def ece(p, y, bins=10):
+    """Expected calibration error over yes/no decisions: count-weighted |P(yes) - share yes| per bin."""
+    rows = reliability(p, y, bins)
+    n = sum(c for _, _, c in rows)
+    return sum(c * abs(conf - freq) for conf, freq, c in rows) / n
+
+
 def paired_bootstrap(y_true, pred_a, pred_b, metric=weighted_f1, n=10000, seed=0):
     """metric(a) - metric(b) on the same resampled items: (diff, 95% CI low, high, two-sided p)."""
     y_true, pred_a, pred_b = np.asarray(y_true), np.asarray(pred_a), np.asarray(pred_b)
